@@ -250,9 +250,17 @@
         #status-text {
             text-align: center;
             font-size: 1.2rem;
-            color: #aaa;
+            color: #d4af37;
             margin-top: 10px;
             text-shadow: 0 0 5px black;
+        }
+        .status-box {
+            display: inline-block;
+            padding: 8px 16px;
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            border-radius: 999px;
+            background: rgba(0, 0, 0, 0.35);
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.15);
         }
 
         #controls {
@@ -262,6 +270,23 @@
             align-items: center;
             gap: 15px;
             margin-bottom: 30px;
+        }
+        #random-pick-btn {
+            position: absolute;
+            top: 165px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 120;
+        }
+        @media (max-width: 768px) {
+            #random-pick-btn {
+                top: 150px;
+            }
+        }
+        @media (max-width: 480px) {
+            #random-pick-btn {
+                top: 135px;
+            }
         }
 
         .btn {
@@ -282,6 +307,18 @@
             background: var(--accent-gold);
             color: #000;
             box-shadow: 0 0 20px var(--accent-glow);
+        }
+        #random-pick-btn:hover,
+        #random-pick-btn:active,
+        #random-pick-btn:focus {
+            color: var(--accent-gold);
+            background: rgba(0,0,0,0.35);
+        }
+        #shuffle-btn:hover,
+        #shuffle-btn:active,
+        #shuffle-btn:focus {
+            color: var(--accent-gold);
+            background: rgba(0,0,0,0.35);
         }
 
         #webcam-preview {
@@ -517,6 +554,8 @@
             gap: 20px;
             z-index: 50;
             pointer-events: none;
+            flex-wrap: wrap;
+            justify-content: center;
         }
 
         .picked-slot {
@@ -529,6 +568,11 @@
             justify-content: center;
             background: rgba(0,0,0,0.3);
             transition: all 0.5s;
+        }
+        #picked-zone.picked-zone--compact .picked-slot {
+            width: calc(var(--card-width) * 0.42);
+            height: calc(var(--card-height) * 0.42);
+            border-width: 1px;
         }
 
         @media (max-width: 480px) {
@@ -633,6 +677,167 @@
             color: var(--accent-gold);
             text-decoration: underline;
         }
+        .settings-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 12px 0;
+            color: #ddd;
+            font-size: 0.95rem;
+        }
+        .settings-row input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent-gold);
+        }
+
+        /* Onboarding Modal */
+        #onboarding-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 2500;
+            backdrop-filter: blur(6px);
+        }
+        .onboarding-content {
+            background: radial-gradient(circle at top, rgba(20, 20, 40, 0.98), rgba(10, 10, 20, 0.98));
+            border: 1px solid var(--accent-gold);
+            width: min(560px, 92vw);
+            margin: 12vh auto;
+            padding: 28px;
+            border-radius: 16px;
+            color: #eee;
+            box-shadow: 0 0 40px rgba(0,0,0,0.8);
+        }
+        .onboarding-title {
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+            color: var(--accent-gold);
+            text-align: center;
+            margin-bottom: 12px;
+        }
+        .onboarding-subtitle {
+            text-align: center;
+            color: #bbb;
+            margin-bottom: 16px;
+        }
+        .onboarding-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 18px 0;
+        }
+        .onboarding-list li {
+            margin: 10px 0;
+            line-height: 1.6;
+            color: #ddd;
+        }
+        .onboarding-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+        .btn.secondary {
+            border-color: #555;
+            color: #ccc;
+            background: rgba(0,0,0,0.3);
+        }
+        .btn.secondary:hover {
+            background: rgba(255,255,255,0.08);
+            color: #fff;
+            box-shadow: 0 0 12px rgba(255,255,255,0.15);
+        }
+        .onboarding-footnote {
+            margin-top: 12px;
+            font-size: 0.9rem;
+            color: #aaa;
+            text-align: center;
+        }
+
+        /* Question Modal */
+        #question-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 2400;
+            backdrop-filter: blur(6px);
+        }
+        .question-content {
+            background: radial-gradient(circle at top, rgba(20, 20, 40, 0.98), rgba(10, 10, 20, 0.98));
+            border: 1px solid var(--accent-gold);
+            width: min(620px, 92vw);
+            margin: 10vh auto;
+            padding: 26px 46px 26px 26px;
+            border-radius: 16px;
+            color: #eee;
+            box-shadow: 0 0 40px rgba(0,0,0,0.8);
+        }
+        .question-title {
+            font-size: 1.25rem;
+            letter-spacing: 2px;
+            color: var(--accent-gold);
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .question-tips {
+            color: #bbb;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+        #question-input {
+            width: 100%;
+            min-height: 110px;
+            padding: 10px 12px;
+            background: #1b1b2a;
+            border: 1px solid #444;
+            color: #eee;
+            border-radius: 8px;
+            font-size: 1rem;
+            resize: vertical;
+        }
+        .question-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 14px;
+        }
+        .question-hint {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #aaa;
+            text-align: center;
+        }
+
+        /* Shuffle animation */
+        @keyframes shufflePulse {
+            0% { transform: translateZ(0) scale(1); filter: blur(0); }
+            30% { transform: translateZ(20px) scale(1.02); filter: blur(1px); }
+            60% { transform: translateZ(0) scale(0.98); filter: blur(0); }
+            100% { transform: translateZ(0) scale(1); filter: blur(0); }
+        }
+        #scene.shuffling {
+            animation: shufflePulse 0.6s ease;
+        }
+        @keyframes shuffleFly {
+            0% { transform: translate3d(0, 0, 0) rotateZ(0deg) scale(1); opacity: 1; }
+            35% { transform: translate3d(var(--fly-x), var(--fly-y), 90px) rotateZ(var(--fly-r)) scale(1.06); opacity: 0.9; }
+            65% { transform: translate3d(calc(var(--fly-x) * 0.9), calc(var(--fly-y) * 0.9), 40px) rotateZ(calc(var(--fly-r) * -0.6)) scale(0.98); opacity: 1; }
+            100% { transform: translate3d(0, 0, 0) rotateZ(0deg) scale(1); opacity: 1; }
+        }
+        .card-wrapper.shuffle-fly {
+            animation: shuffleFly 1.4s ease-in-out;
+        }
 
         /* Scrollbar */
         ::-webkit-scrollbar {
@@ -666,6 +871,45 @@
         <button id="asset-retry-btn" class="btn" style="display:none">重试加载</button>
     </div>
 
+    <!-- Onboarding Modal -->
+    <div id="onboarding-modal">
+        <div class="onboarding-content">
+            <div class="onboarding-title">首次进入引导</div>
+            <div class="onboarding-subtitle">请先允许摄像头权限，并了解操作流程</div>
+            <ul class="onboarding-list">
+                <li>1. 摄像头权限：用于手势识别，数据仅在本地处理。</li>
+                <li>2. 操作手势：左右移动切换牌面，握拳选牌，张开五指触发解读。</li>
+                <li>3. 流程节奏：抽取牌阵后，可配置 Token 获取 AI 解读。</li>
+                <li>4. 无摄像头模式：可在设置中切换键鼠/触屏操作。</li>
+            </ul>
+            <div class="onboarding-actions">
+                <button id="onboarding-allow-camera" class="btn">请求摄像头权限</button>
+                <button id="onboarding-close" class="btn secondary">我知道了</button>
+            </div>
+            <div class="onboarding-footnote">如无摄像头或权限被拒绝，可先继续体验基础流程。</div>
+        </div>
+    </div>
+
+    <!-- Question Modal -->
+    <div id="question-modal">
+        <div class="question-content">
+            <div class="question-title">设定你的问题</div>
+            <div class="question-tips">
+                问题应当具体且开放，避免简单的“是”或“否”。例如，“我接下来的项目进展会如何？”而不是“我的项目会成功吗？”
+            </div>
+            <textarea id="question-input" placeholder="请输入你的问题（必填）"></textarea>
+            <div class="question-actions" style="margin-top: 10px;">
+                <button id="spread-one" class="btn secondary">单张日卡</button>
+                <button id="spread-three" class="btn secondary">三张牌阵</button>
+                <button id="spread-celtic" class="btn secondary">凯尔特十字</button>
+            </div>
+            <div class="question-actions">
+                <button id="question-save-btn" class="btn">确认问题</button>
+            </div>
+            <div class="question-hint">问题将用于 AI 解读，越清晰越容易得到有针对性的指引。</div>
+        </div>
+    </div>
+
     <!-- UI Layer -->
     <div id="ui-layer">
         <div id="settings-btn">
@@ -677,7 +921,7 @@
         <div id="charge-ring"></div>
         <div id="header">
             <h1>神秘塔罗</h1>
-            <div id="status-text">正在启动...</div>
+            <div id="status-text" class="status-box">正在启动...</div>
             <div id="charge-progress-container">
                 <div id="charge-progress-bar"></div>
             </div>
@@ -701,7 +945,10 @@
         </div>
 
         <div id="controls">
+            <button id="shuffle-btn" class="btn" style="display:none; background: rgba(0,0,0,0.35);">🔀 洗牌</button>
             <button id="start-btn" class="btn" style="display:none">开始体验</button>
+            <button id="question-btn" class="btn secondary" style="display:none">设定问题</button>
+            <button id="random-pick-btn" class="btn" style="display:none; background: rgba(0,0,0,0.35);">🎲 随机选牌</button>
             <button id="interpret-btn" class="btn" style="display:none; background: linear-gradient(45deg, #d4af37, #f0e68c); color: #000; font-weight: bold; box-shadow: 0 0 20px rgba(212,175,55,0.6);">🔮 解读命运</button>
             <div class="spinner" id="loading-spinner"></div>
         </div>
@@ -734,6 +981,10 @@
                 还没有 Key？前往 <a href="https://platform.deepseek.com/api_keys" target="_blank">DeepSeek Platform</a> 获取。
             </p>
             <input type="password" id="api-token-input" placeholder="sk-...">
+            <div class="settings-row">
+                <input type="checkbox" id="no-camera-toggle">
+                <label for="no-camera-toggle">无摄像头模式（键鼠/触屏）</label>
+            </div>
             <div id="token-status" style="font-size: 0.8rem; margin: 10px 0; min-height: 1.2em;"></div>
             <button id="save-settings-btn" class="btn">保存配置</button>
             <button id="close-settings-btn" class="btn" style="background: transparent; border: 1px solid #444; margin-top: 10px;">关闭</button>
@@ -800,6 +1051,23 @@
         let assetsFailed = false;
         let cameraReady = false;
         let cameraError = false;
+        let noCameraMode = false;
+        let cameraInstance = null;
+        const randomPickBtn = document.getElementById('random-pick-btn');
+        const shuffleBtn = document.getElementById('shuffle-btn');
+        const questionBtn = document.getElementById('question-btn');
+        const questionModal = document.getElementById('question-modal');
+        const questionInput = document.getElementById('question-input');
+        const questionSaveBtn = document.getElementById('question-save-btn');
+        const questionCloseBtn = document.getElementById('question-close-btn');
+        let userQuestion = "";
+        let questionPrompted = false;
+        let questionConfirmed = false;
+        const spreadOneBtn = document.getElementById('spread-one');
+        const spreadThreeBtn = document.getElementById('spread-three');
+        const spreadCelticBtn = document.getElementById('spread-celtic');
+        let selectedSpread = "three"; // one | three | celtic
+        const SPREAD_MAX = { one: 1, three: 3, celtic: 10 };
 
         function setAssetProgress(progress, label) {
             const pct = Math.max(0, Math.min(100, Math.round(progress)));
@@ -813,6 +1081,7 @@
             if (currentState !== STATE.IDLE) return;
             if (cameraError) return;
             const status = document.getElementById('status-text');
+            const startBtn = document.getElementById('start-btn');
             if (!status) return;
             if (assetsFailed) {
                 status.innerText = "资源加载失败，点击重试";
@@ -822,9 +1091,17 @@
                 status.innerText = "资源加载中...";
                 return;
             }
-            if (cameraReady) {
-                status.innerText = "张开你的五指开始";
+            if (!questionConfirmed) {
+                status.innerText = "请先设定你的问题";
+                if (startBtn) startBtn.style.display = 'none';
+                if (questionBtn) questionBtn.style.display = 'inline-block';
+                if (questionBtn) questionBtn.onclick = () => openQuestionModal();
+                if (randomPickBtn) randomPickBtn.style.display = 'none';
+                if (shuffleBtn) shuffleBtn.style.display = 'none';
+                return;
             }
+            // If confirmed, move into prep flow
+            enterPrep();
         }
 
         function preloadDeckAssets() {
@@ -888,6 +1165,7 @@
         // --- 2. Game State & Logic ---
         const STATE = {
             IDLE: 'IDLE',
+            PREP: 'PREP',
             INTRO: 'INTRO',
             PICKING: 'PICKING',
             REVEALING: 'REVEALING',
@@ -987,7 +1265,7 @@
             scene.innerHTML = '';
             
             // Render logic based on state
-            if (currentState === STATE.PICKING || currentState === STATE.INTRO) {
+            if (currentState === STATE.PICKING || currentState === STATE.INTRO || currentState === STATE.PREP) {
                 // Render a fan or spread of cards
                 // For simplicity and "coolness", we use a horizontal carousel
                 
@@ -1011,7 +1289,7 @@
         }
 
         function updateCardPositions() {
-            if (currentState !== STATE.PICKING && currentState !== STATE.INTRO) return;
+            if (currentState !== STATE.PICKING && currentState !== STATE.INTRO && currentState !== STATE.PREP) return;
 
             const cards = document.querySelectorAll('.card-wrapper');
             const width = window.innerWidth;
@@ -1095,12 +1373,29 @@
             const width = window.innerWidth;
             const compactMedia = window.matchMedia && window.matchMedia('(orientation: landscape) and (max-height: 520px)').matches;
             const spread = (width <= 480 || compactMedia) ? Math.min(width * 0.18, 180) : Math.min(width * 0.3, 400);
-            
-            const positions = [-spread, 0, spread];
-            const labels = ["过去", "现在", "未来"];
+            const labels = getSpreadLabels();
+            let positions = [];
+            if (selectedSpread === 'one') {
+                positions = [{ x: 0, y: 0 }];
+            } else if (selectedSpread === 'three') {
+                positions = [{ x: -spread, y: 0 }, { x: 0, y: 0 }, { x: spread, y: 0 }];
+            } else {
+                const gapX = Math.min(spread * 0.6, 220);
+                const gapY = Math.min(spread * 0.35, 140);
+                for (let i = 0; i < 10; i += 1) {
+                    const row = Math.floor(i / 5);
+                    const col = i % 5;
+                    positions.push({
+                        x: (col - 2) * gapX,
+                        y: (row - 0.5) * gapY
+                    });
+                }
+            }
             
             cards.forEach((card, i) => {
-                const x = positions[i];
+                const pos = positions[i] || { x: 0, y: 0 };
+                const x = pos.x;
+                const y = pos.y;
                 // If this card is revealed, flip it
                 if (i < pickedCards.length) {
                     const picked = pickedCards[i];
@@ -1118,14 +1413,14 @@
                     }, i * 500 + 500); // Staggered reveal
                 }
                 
-                card.style.transform = `translateX(${x}px) scale(1.1)`;
+                card.style.transform = `translateX(${x}px) translateY(${y}px) scale(1.1)`;
                 card.style.zIndex = 10;
                 
                 // Add label if not exists
                 if (!card.querySelector('.label')) {
                     const label = document.createElement('div');
                     label.className = 'label';
-                    label.innerText = labels[i];
+                    label.innerText = labels[i] || `位置${i + 1}`;
                     label.style.position = 'absolute';
                     label.style.bottom = '-40px';
                     label.style.width = '100%';
@@ -1303,7 +1598,7 @@
 
         function handleGesture(handLandmarks) {
             // Allow processing in INTERPRETING and IDLE state too
-            if (currentState !== STATE.PICKING && currentState !== STATE.INTERPRETING && currentState !== STATE.IDLE) return;
+            if (currentState !== STATE.PICKING && currentState !== STATE.INTERPRETING && currentState !== STATE.IDLE && currentState !== STATE.PREP) return;
             
             const palm = handLandmarks[9]; 
             const x = palm.x; 
@@ -1332,7 +1627,7 @@
             }
 
             // --- START & INTERPRETATION LOGIC ---
-            if (currentState === STATE.IDLE || currentState === STATE.INTERPRETING) {
+            if (currentState === STATE.IDLE || currentState === STATE.INTERPRETING || currentState === STATE.PREP) {
                 const progressContainer = document.getElementById('charge-progress-container');
                 const progressBar = document.getElementById('charge-progress-bar');
                 
@@ -1357,7 +1652,18 @@
                     if (elapsed > INTERPRET_HOLD_TIME) {
                         // Trigger Action
                         if (currentState === STATE.IDLE) {
-                            startGame();
+                            if (!questionConfirmed) {
+                                openQuestionModal();
+                                isPalmHeld = false;
+                                palmHoldStart = 0;
+                                progressContainer.style.display = 'none';
+                                progressBar.style.width = '0%';
+                                updateIdleStatus();
+                                return;
+                            }
+                            enterPrep();
+                        } else if (currentState === STATE.PREP) {
+                            startPicking();
                         } else {
                             const token = localStorage.getItem('deepseek_token');
                             if (token) {
@@ -1381,8 +1687,16 @@
 
                         if (currentState === STATE.IDLE) {
                              updateIdleStatus();
+                        } else if (currentState === STATE.PREP) {
+                             document.getElementById('status-text').innerText = noCameraMode
+                                 ? "洗牌后点击开始抽牌"
+                                 : "洗牌后张开五指开始抽牌";
                         } else {
-                             document.getElementById('status-text').innerText = "张开你的五指，解读牌面";
+                             if (noCameraMode) {
+                                 document.getElementById('status-text').innerText = "点击按钮解读命运";
+                             } else {
+                                 document.getElementById('status-text').innerText = "张开你的五指，解读牌面";
+                             }
                         }
                     }
                 }
@@ -1547,7 +1861,13 @@
                 if (Math.abs(dist) < 0.1) {
                     currentIndex = targetIndex;
                     currentState = STATE.PICKING;
-                    document.getElementById('status-text').innerText = "握拳选中你的命运之牌";
+                    if (noCameraMode) {
+                        document.getElementById('status-text').innerText = "点击卡牌选取，拖动左右切换，也可使用随机选牌";
+                    } else {
+                        document.getElementById('status-text').innerText = "握拳选中你的命运之牌";
+                    }
+                    if (randomPickBtn) randomPickBtn.style.display = 'inline-block';
+                    if (randomPickBtn) randomPickBtn.onclick = () => randomPickCard();
                     // Show picked zone slots
                     document.getElementById('picked-zone').style.display = 'flex';
                 }
@@ -1615,6 +1935,31 @@
             setTimeout(resetHighlights, 200);
         }
 
+        function getSpreadLabels() {
+            if (selectedSpread === 'one') return ['今日'];
+            if (selectedSpread === 'three') return ['过去', '现在', '未来'];
+            return ['现状', '挑战', '潜意识', '过去', '目标', '未来', '自我', '环境', '希望', '结果'];
+        }
+
+        function getPositionLabel(index) {
+            const labels = getSpreadLabels();
+            return labels[index] || `位置${index + 1}`;
+        }
+
+        function renderPickedSlots() {
+            const zone = document.getElementById('picked-zone');
+            if (!zone) return;
+            zone.innerHTML = '';
+            const count = SPREAD_MAX[selectedSpread];
+            zone.classList.toggle('picked-zone--compact', count > 3);
+            for (let i = 0; i < count; i += 1) {
+                const slot = document.createElement('div');
+                slot.className = 'picked-slot';
+                slot.id = `slot-${i}`;
+                zone.appendChild(slot);
+            }
+        }
+
         function selectCard() {
             if (currentState !== STATE.PICKING) return;
             
@@ -1650,11 +1995,12 @@
             pickedCards.push({
                 card: selectedCard,
                 reversed: isReversed,
-                position: ['过去', '现在', '未来'][pickedCards.length]
+                position: getPositionLabel(pickedCards.length)
             });
+            if (shuffleBtn) shuffleBtn.style.display = 'none';
 
             // Update Status
-            document.getElementById('status-text').innerText = `已选卡牌 ${pickedCards.length}/3`;
+            document.getElementById('status-text').innerText = `已选卡牌 ${pickedCards.length}/${SPREAD_MAX[selectedSpread]}`;
 
             // Animate to Slot
             const slotIndex = pickedCards.length - 1;
@@ -1669,15 +2015,92 @@
                 slot.appendChild(miniCard);
             }
 
-            if (pickedCards.length === 3) {
+            if (pickedCards.length === SPREAD_MAX[selectedSpread]) {
                 setTimeout(finishPicking, 1000);
             }
+        }
+
+        function cutDeck(deck) {
+            if (!deck || deck.length < 2) return deck;
+            const cuts = 2 + Math.floor(Math.random() * 3); // 2-4 parts
+            const parts = [];
+            let start = 0;
+            for (let i = 0; i < cuts; i += 1) {
+                const remain = deck.length - start;
+                const minSize = 5;
+                const maxSize = Math.max(minSize, Math.floor(remain / (cuts - i)));
+                const size = (i === cuts - 1) ? remain : (minSize + Math.floor(Math.random() * (maxSize - minSize + 1)));
+                parts.push(deck.slice(start, start + size));
+                start += size;
+            }
+            // Randomly reassemble
+            return shuffle(parts).flat();
+        }
+
+        function shuffleDeckWithAnimation() {
+            if (currentState !== STATE.PREP) return;
+            if (!currentDeck || currentDeck.length === 0) return;
+            const scene = document.getElementById('scene');
+            if (scene) {
+                scene.classList.remove('shuffling');
+                void scene.offsetWidth;
+                scene.classList.add('shuffling');
+            }
+            const cards = document.querySelectorAll('.card-wrapper');
+            const total = cards.length || 1;
+            cards.forEach((card, i) => {
+                const angle = (i / total) * Math.PI * 2;
+                const radius = 210 + Math.random() * 80;
+                const flyX = Math.cos(angle) * radius;
+                const flyY = Math.sin(angle) * radius;
+                const flyR = (Math.random() * 2 - 1) * 18;
+                card.style.setProperty('--fly-x', `${flyX}px`);
+                card.style.setProperty('--fly-y', `${flyY}px`);
+                card.style.setProperty('--fly-r', `${flyR}deg`);
+                card.classList.remove('shuffle-fly');
+                void card.offsetWidth;
+                setTimeout(() => {
+                    card.classList.add('shuffle-fly');
+                }, i * 6);
+            });
+            // Swap a few random cards to simulate cutting
+            const swapped = [...currentDeck];
+            const swaps = 6;
+            for (let i = 0; i < swaps; i += 1) {
+                const a = Math.floor(Math.random() * swapped.length);
+                const b = Math.floor(Math.random() * swapped.length);
+                const tmp = swapped[a];
+                swapped[a] = swapped[b];
+                swapped[b] = tmp;
+            }
+            currentDeck = shuffle(cutDeck(swapped));
+            currentIndex = Math.floor(currentDeck.length / 2);
+            updateCardPositions();
+        }
+
+        function randomPickCard() {
+            if (currentState !== STATE.PICKING) return;
+            if (!currentDeck || currentDeck.length === 0) return;
+            if (pickedCards.length >= SPREAD_MAX[selectedSpread]) return;
+
+            const pickedIds = new Set(pickedCards.map(p => p.card.id));
+            const availableIndices = [];
+            for (let i = 0; i < currentDeck.length; i += 1) {
+                if (!pickedIds.has(currentDeck[i].id)) availableIndices.push(i);
+            }
+            if (availableIndices.length === 0) return;
+
+            const randomIdx = availableIndices[Math.floor(Math.random() * availableIndices.length)];
+            currentIndex = randomIdx;
+            updateCardPositions();
+            selectCard();
         }
 
         function finishPicking() {
             currentState = STATE.REVEALING;
             document.getElementById('status-text').innerText = "命运已揭示";
             document.getElementById('gesture-guide').style.opacity = '0';
+            if (randomPickBtn) randomPickBtn.style.display = 'none';
             
             // Hide picked zone (we will move them to center scene)
             document.getElementById('picked-zone').style.opacity = '0';
@@ -1689,10 +2112,21 @@
                 currentState = STATE.INTERPRETING;
                 const token = localStorage.getItem('deepseek_token');
                 if (token) {
-                    // Gesture instruction instead of button
-                    document.getElementById('status-text').innerText = "张开五指，开启命运解读";
+                    if (noCameraMode) {
+                        const btn = document.getElementById('interpret-btn');
+                        btn.style.display = 'inline-block';
+                        btn.onclick = () => getAIInterpretation(token);
+                        document.getElementById('status-text').innerText = "点击按钮解读命运";
+                    } else {
+                        // Gesture instruction instead of button
+                        document.getElementById('status-text').innerText = "张开五指，开启命运解读";
+                    }
                 } else {
-                    document.getElementById('status-text').innerText = "命运已定 (配置 Token 可获取 AI 解读)";
+                    if (noCameraMode) {
+                        document.getElementById('status-text').innerText = "命运已定 (配置 Token 可点击解读)";
+                    } else {
+                        document.getElementById('status-text').innerText = "命运已定 (配置 Token 可获取 AI 解读)";
+                    }
                 }
             }, 2500);
         }
@@ -1744,43 +2178,87 @@
         }
 
         // --- 6. AI Integration ---
+        function setInterpretationError(message, statusText) {
+            const content = document.getElementById('interpretation-content');
+            if (content) content.innerHTML += `<p style="color:red">${message}</p>`;
+            if (statusText) {
+                const status = document.getElementById('status-text');
+                if (status && currentState === STATE.INTERPRETING) status.innerText = statusText;
+            }
+            alert(message);
+        }
+
+        function classifyApiError(status, serverMessage) {
+            const detail = serverMessage ? `（${serverMessage}）` : "";
+            if (status === 401 || status === 403) return `API Key 无效或无权限${detail}`;
+            if (status === 402 || status === 429) return `额度不足或请求过于频繁${detail}`;
+            if (status >= 500) return `服务暂时不可用，请稍后重试${detail}`;
+            if (status === 400) return `请求参数错误${detail}`;
+            return `请求失败（HTTP ${status}）${detail}`;
+        }
+
+        function classifyFetchError(error) {
+            const msg = (error && error.message) ? error.message.toLowerCase() : "";
+            if (msg.includes("failed to fetch") || msg.includes("networkerror")) {
+                return "网络连接失败或被浏览器拦截（CORS/HTTPS）";
+            }
+            return error && error.message ? error.message : "未知错误";
+        }
+
         async function getAIInterpretation(token) {
+            if (!token) {
+                setInterpretationError("未配置 API Key，请在右上角设置中填写。", "未配置 API Key");
+                const settingsModal = document.getElementById('settings-modal');
+                if (settingsModal) settingsModal.style.display = 'block';
+                return;
+            }
+            if (!questionConfirmed) {
+                setInterpretationError("请先设定你的问题。", "请先设定你的问题");
+                openQuestionModal();
+                return;
+            }
+
             document.getElementById('loading-spinner').style.display = 'block';
             
-            const prompt = `你是一位精通神秘学、荣格心理学与象征符号的资深塔罗占卜师。我抽取了三张牌，分别代表“过去”、“现在”和“未来”（时间之流牌阵）。
-            
-            1. 过去 (The Past): ${pickedCards[0].card.name} (${pickedCards[0].reversed ? '逆位 (Reversed)' : '正位 (Upright)'})
-            2. 现在 (The Present): ${pickedCards[1].card.name} (${pickedCards[1].reversed ? '逆位 (Reversed)' : '正位 (Upright)'})
-            3. 未来 (The Future): ${pickedCards[2].card.name} (${pickedCards[2].reversed ? '逆位 (Reversed)' : '正位 (Upright)'})
-            
-            请用中文（简体）为我解读这组牌阵。你的语言风格应当神秘、优雅、富有哲理且充满同理心，仿佛在与灵魂对话。
-            
+            const spreadName = selectedSpread === 'one'
+                ? '单张日卡'
+                : selectedSpread === 'three'
+                    ? '时间之流牌阵'
+                    : '凯尔特十字';
+            const labels = getSpreadLabels();
+            const cardLines = pickedCards.map((p, i) =>
+                `${i + 1}. ${labels[i]}: ${p.card.name} (${p.reversed ? '逆位 (Reversed)' : '正位 (Upright)'})`
+            ).join('\n');
+            const detailLines = pickedCards.map((p, i) =>
+                `#### ${i + 1}. ${labels[i]}：${p.card.name} ${p.reversed ? '(逆)' : '(正)'}\n*   **牌面意象**：（简述牌面视觉元素及其象征意义）\n*   **核心含义**：（解读这张牌在“${labels[i]}”位置的含义，并与问题建立联系）`
+            ).join('\n\n');
+
+            const prompt = `你是一位精通神秘学、荣格心理学与象征符号的资深塔罗占卜师。请务必围绕用户的问题给出针对性解读，避免泛泛而谈。
+
+            我的问题是：${userQuestion}
+
+            我抽取了${pickedCards.length}张牌（${spreadName}）。
+
+            ${cardLines}
+
+            请用中文（简体）为我解读这组牌阵。你的语言风格应当神秘、优雅、富有哲理且充满同理心，仿佛在与灵魂对话。请在解读中明确回应我的问题，并给出与问题直接相关的建议。
+
             请按以下 Markdown 格式输出：
-            
+
             ### 🔮 整体启示
-            （用一段充满意境的引言，总结这三张牌共同构成的能量场或核心主题，100字左右）
-            
+            （用一段充满意境的引言，总结这些牌共同构成的能量场或核心主题，100字左右）
+
             ---
-            
+
             ### 🃏 牌面深度解析
-            
-            #### 1. 过去之因：${pickedCards[0].card.name} ${pickedCards[0].reversed ? '(逆)' : '(正)'}
-            *   **牌面意象**：（简述牌面视觉元素及其象征意义）
-            *   **核心含义**：（解读这张牌在“过去”位置的含义，它如何影响了当下的局面）
-            
-            #### 2. 当下之境：${pickedCards[1].card.name} ${pickedCards[1].reversed ? '(逆)' : '(正)'}
-            *   **牌面意象**：（简述牌面视觉元素及其象征意义）
-            *   **核心含义**：（解读这张牌在“现在”位置的含义，揭示当前面临的挑战或机遇）
-            
-            #### 3. 未来之果：${pickedCards[2].card.name} ${pickedCards[2].reversed ? '(逆)' : '(正)'}
-            *   **牌面意象**：（简述牌面视觉元素及其象征意义）
-            *   **核心含义**：（解读这张牌在“未来”位置的含义，预测可能的发展趋势）
-            
+
+            ${detailLines}
+
             ---
-            
+
             ### 💡 命运指引
-            （综合三张牌，给出具体且富有启发性的建议。不仅限于预测，更要引导求问者如何行动或调整心态以趋吉避凶。）
-            
+            （综合所有牌位，给出具体且富有启发性的建议。不仅限于预测，更要引导求问者如何行动或调整心态以趋吉避凶。）
+
             > （最后附上一句简短而有力的祝福或箴言）`;
 
             const modal = document.getElementById('interpretation-modal');
@@ -1798,14 +2276,26 @@
                     body: JSON.stringify({
                         model: "deepseek-chat", 
                         messages: [
-                            {"role": "system", "content": "你是一位精通神秘学、心理学与象征符号的资深塔罗占卜师。你的语言风格神秘、优雅、富有哲理且充满同理心。请用中文为求问者解读牌面，不仅要解释牌面的表层含义，更要深入剖析其背后的心理投射与灵性指引。"},
+                            {"role": "system", "content": "你是一位精通神秘学、心理学与象征符号的资深塔罗占卜师。你的语言风格神秘、优雅、富有哲理且充满同理心。请用中文为求问者解读牌面，必须围绕求问者的问题给出针对性解答，避免泛泛而谈。"},
                             {"role": "user", "content": prompt}
                         ],
                         stream: true
                     })
                 });
                 
-                if (!response.ok) throw new Error("神谕连接失败: " + response.statusText);
+                if (!response.ok) {
+                    let serverMessage = "";
+                    try {
+                        const data = await response.json();
+                        serverMessage = (data && data.error && data.error.message) ? data.error.message : (data && data.message ? data.message : "");
+                    } catch (e) {
+                        serverMessage = "";
+                    }
+                    throw new Error(classifyApiError(response.status, serverMessage));
+                }
+                if (!response.body) {
+                    throw new Error("网络连接失败或被浏览器拦截（CORS/HTTPS）");
+                }
                 
                 const reader = response.body.getReader();
                 const decoder = new TextDecoder("utf-8");
@@ -1843,8 +2333,8 @@
                 
             } catch (e) {
                 console.error(e);
-                alert("咨询神谕失败: " + e.message);
-                content.innerHTML += `<p style="color:red">连接中断: ${e.message}</p>`;
+                const detail = classifyFetchError(e);
+                setInterpretationError(`咨询神谕失败: ${detail}`, "咨询神谕失败");
                 // showSimpleMeaning(); // Optional fallback
             } finally {
                 document.getElementById('loading-spinner').style.display = 'none';
@@ -1859,6 +2349,10 @@
         const closeSettingsBtn = document.getElementById('close-settings-btn');
         const tokenInput = document.getElementById('api-token-input');
         const tokenStatus = document.getElementById('token-status');
+        const onboardingModal = document.getElementById('onboarding-modal');
+        const onboardingCloseBtn = document.getElementById('onboarding-close');
+        const onboardingAllowBtn = document.getElementById('onboarding-allow-camera');
+        const noCameraToggle = document.getElementById('no-camera-toggle');
 
         function updateTokenStatus() {
             const token = localStorage.getItem('deepseek_token');
@@ -1871,6 +2365,146 @@
 
         // Load token on init
         updateTokenStatus();
+
+        function applyNoCameraMode(enabled) {
+            noCameraMode = enabled;
+            localStorage.setItem('tarot_no_camera_mode', enabled ? '1' : '0');
+            const webcam = document.getElementById('webcam-preview');
+            const handCursor = document.getElementById('hand-cursor');
+            const chargeRing = document.getElementById('charge-ring');
+            if (webcam) webcam.style.display = enabled ? 'none' : 'block';
+            if (handCursor) handCursor.style.display = enabled ? 'none' : '';
+            if (chargeRing) chargeRing.style.display = enabled ? 'none' : '';
+
+            if (enabled) {
+                cameraReady = false;
+                cameraError = false;
+                if (cameraInstance && typeof cameraInstance.stop === 'function') {
+                    cameraInstance.stop();
+                }
+                updateIdleStatus();
+            }
+        }
+
+        function loadNoCameraMode() {
+            const stored = localStorage.getItem('tarot_no_camera_mode');
+            const enabled = stored === '1';
+            if (noCameraToggle) noCameraToggle.checked = enabled;
+            applyNoCameraMode(enabled);
+            if (!enabled) initCameraFlow();
+        }
+
+        if (noCameraToggle) {
+            noCameraToggle.addEventListener('change', () => {
+                applyNoCameraMode(noCameraToggle.checked);
+                if (!noCameraToggle.checked) initCameraFlow();
+            });
+        }
+
+        function showOnboardingIfNeeded() {
+            const seen = localStorage.getItem('tarot_onboarding_v1');
+            if (!seen && onboardingModal) onboardingModal.style.display = 'block';
+        }
+
+        function openQuestionModal() {
+            if (questionModal) questionModal.style.display = 'block';
+            if (questionInput) questionInput.focus();
+            updateSpreadUI();
+        }
+
+        function closeQuestionModal() {
+            if (questionModal) questionModal.style.display = 'none';
+        }
+
+        function applyQuestion() {
+            const value = questionInput ? questionInput.value.trim() : "";
+            if (!value) {
+                alert("请先输入你的问题。");
+                return;
+            }
+            userQuestion = value;
+            localStorage.setItem('tarot_question', userQuestion);
+            localStorage.setItem('tarot_spread', selectedSpread);
+            questionConfirmed = true;
+            closeQuestionModal();
+            updateIdleStatus();
+        }
+
+        function loadQuestion() {
+            const stored = localStorage.getItem('tarot_question');
+            if (stored) {
+                userQuestion = stored;
+                if (questionInput) questionInput.value = stored;
+            }
+            const spread = localStorage.getItem('tarot_spread');
+            if (spread && SPREAD_MAX[spread]) {
+                selectedSpread = spread;
+            }
+            questionConfirmed = false;
+        }
+
+        function updateSpreadUI() {
+            const active = (btn, isActive) => {
+                if (!btn) return;
+                btn.style.borderColor = isActive ? "var(--accent-gold)" : "#555";
+                btn.style.color = isActive ? "var(--accent-gold)" : "#ccc";
+                btn.style.background = isActive ? "rgba(212,175,55,0.15)" : "rgba(0,0,0,0.3)";
+            };
+            active(spreadOneBtn, selectedSpread === "one");
+            active(spreadThreeBtn, selectedSpread === "three");
+            active(spreadCelticBtn, selectedSpread === "celtic");
+        }
+
+        if (spreadOneBtn) {
+            spreadOneBtn.addEventListener('click', () => {
+                selectedSpread = "one";
+                updateSpreadUI();
+            });
+        }
+        if (spreadThreeBtn) {
+            spreadThreeBtn.addEventListener('click', () => {
+                selectedSpread = "three";
+                updateSpreadUI();
+            });
+        }
+        if (spreadCelticBtn) {
+            spreadCelticBtn.addEventListener('click', () => {
+                selectedSpread = "celtic";
+                updateSpreadUI();
+            });
+        }
+
+        if (questionBtn) {
+            questionBtn.addEventListener('click', () => openQuestionModal());
+        }
+        if (questionSaveBtn) {
+            questionSaveBtn.addEventListener('click', () => applyQuestion());
+        }
+        if (questionCloseBtn) {
+            questionCloseBtn.addEventListener('click', () => closeQuestionModal());
+        }
+        if (questionInput) {
+            questionInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+                    applyQuestion();
+                }
+            });
+        }
+
+        function closeOnboarding() {
+            if (onboardingModal) onboardingModal.style.display = 'none';
+            localStorage.setItem('tarot_onboarding_v1', '1');
+        }
+
+        if (onboardingCloseBtn) {
+            onboardingCloseBtn.addEventListener('click', () => closeOnboarding());
+        }
+        if (onboardingAllowBtn) {
+            onboardingAllowBtn.addEventListener('click', () => {
+                initCameraFlow();
+                closeOnboarding();
+            });
+        }
 
         settingsBtn.addEventListener('click', () => {
             updateTokenStatus();
@@ -1903,7 +2537,48 @@
             }
         });
 
-        function startGame() {
+        function enterPrep() {
+            if (!questionConfirmed) {
+                openQuestionModal();
+                return;
+            }
+            if (!assetsReady || assetsFailed) return;
+            currentState = STATE.PREP;
+            currentDeck = shuffle([...FULL_DECK]);
+            pickedCards = [];
+            currentIndex = Math.floor(currentDeck.length / 2);
+            renderPickedSlots();
+            renderDeck();
+            updateCardPositions();
+            const pickedZone = document.getElementById('picked-zone');
+            if (pickedZone) pickedZone.style.display = 'none';
+
+            const status = document.getElementById('status-text');
+            if (status) {
+                status.innerText = noCameraMode
+                    ? "洗牌后点击开始抽牌"
+                    : "洗牌后张开五指开始抽牌";
+            }
+
+            const startBtn = document.getElementById('start-btn');
+            if (startBtn) {
+                startBtn.style.display = 'inline-block';
+                startBtn.innerText = "开始抽牌";
+                startBtn.onclick = () => startPicking();
+            }
+            if (shuffleBtn) {
+                shuffleBtn.style.display = 'inline-block';
+                shuffleBtn.onclick = () => shuffleDeckWithAnimation();
+            }
+            if (questionBtn) {
+                questionBtn.style.display = 'inline-block';
+                questionBtn.innerText = "修改问题";
+                questionBtn.onclick = () => openQuestionModal();
+            }
+            if (randomPickBtn) randomPickBtn.style.display = 'none';
+        }
+
+        function startPicking() {
             if (assetsFailed) {
                 preloadDeckAssets();
                 return;
@@ -1912,12 +2587,21 @@
                 updateIdleStatus();
                 return;
             }
+            if (!questionConfirmed) {
+                openQuestionModal();
+                return;
+            }
             document.getElementById('start-btn').style.display = 'none';
             document.getElementById('status-text').innerText = "命运之轮开始转动...";
+            if (shuffleBtn) shuffleBtn.style.display = 'none';
+            if (questionBtn) questionBtn.style.display = 'none';
             
             // Start Game Flow
-            currentDeck = shuffle([...FULL_DECK]); // Shuffle internal data
             pickedCards = [];
+            renderPickedSlots();
+            if (!currentDeck || currentDeck.length === 0) {
+                currentDeck = shuffle([...FULL_DECK]);
+            }
             
             // INTRO ANIMATION
             currentState = STATE.INTRO;
@@ -1929,8 +2613,10 @@
         }
 
         async function initCameraFlow() {
+             if (noCameraMode) return;
              try {
                 const camera = await setupCamera();
+                cameraInstance = camera;
                 await camera.start();
                 
                 // Camera success
@@ -1954,7 +2640,11 @@
         
         // Auto-start camera on load
         preloadDeckAssets();
-        initCameraFlow();
+        loadQuestion();
+        loadNoCameraMode();
+        showOnboardingIfNeeded();
+        updateSpreadUI();
+        openQuestionModal();
 
         // Initialize Background
         initStars();
@@ -1975,6 +2665,46 @@
                 highlightIcon('icon-select');
             }
         });
+
+        // Pointer / Touch controls for no-camera mode
+        (function initPointerControls() {
+            const scene = document.getElementById('scene');
+            if (!scene) return;
+
+            let isDown = false;
+            let lastX = 0;
+            let moved = false;
+
+            scene.addEventListener('pointerdown', (e) => {
+                if (!noCameraMode || currentState !== STATE.PICKING) return;
+                isDown = true;
+                moved = false;
+                lastX = e.clientX;
+                scene.setPointerCapture(e.pointerId);
+            });
+
+            scene.addEventListener('pointermove', (e) => {
+                if (!noCameraMode || !isDown || currentState !== STATE.PICKING) return;
+                const dx = e.clientX - lastX;
+                if (Math.abs(dx) > 3) moved = true;
+                // convert drag to velocity
+                velocity += dx * 0.002;
+                lastX = e.clientX;
+            });
+
+            scene.addEventListener('pointerup', (e) => {
+                if (!noCameraMode || currentState !== STATE.PICKING) return;
+                isDown = false;
+                if (!moved) {
+                    selectCard();
+                    highlightIcon('icon-select');
+                }
+            });
+
+            scene.addEventListener('pointercancel', () => {
+                isDown = false;
+            });
+        })();
 
     </script>
 </body>
